@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no, viewport-fit=cover" />
+    <title>Hovsa</title>
+    <!-- The web version is for testers only (purchases are free here), so keep it out of search engines. -->
+    <meta name="robots" content="noindex, nofollow" />
+    <!-- Home-screen install (iPhone "Add to Home Screen" and Android). /hovsa-play/ is filled in by scripts/build-web.mjs. -->
+    <link rel="manifest" href="/hovsa-play/manifest.json" />
+    <link rel="apple-touch-icon" href="/hovsa-play/icon.png" />
+    <meta name="theme-color" content="#0E0B16" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Hovsa" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <script>
+      // Offline play: sw.js caches the whole app on first visit (made by scripts/build-web.mjs).
+      // The dev server (npx expo start) leaves /hovsa-play/ unfilled, so it never registers there.
+      if ('serviceWorker' in navigator && '/hovsa-play/'.charAt(0) === '/') {
+        window.addEventListener('load', function () {
+          navigator.serviceWorker.register('/hovsa-play/sw.js', { scope: '/hovsa-play/' }).catch(function (error) {
+            console.warn('Offline mode unavailable:', error);
+          });
+        });
+      }
+    </script>
+    <!-- The `react-native-web` recommended style reset: https://necolas.github.io/react-native-web/docs/setup/#root-element -->
+    <style id="expo-reset">
+      /* These styles make the body full-height */
+      html,
+      body {
+        height: 100%;
+      }
+      /* These styles disable body scrolling if you are using <ScrollView> */
+      body {
+        overflow: hidden;
+        background-color: #0e0b16;
+      }
+      /* These styles make the root element full-height */
+      #root {
+        display: flex;
+        height: 100%;
+        flex: 1;
+      }
+    </style>
+  <link rel="icon" href="/hovsa-play/favicon.ico"/></head>
+
+  <body>
+    <!-- Use static rendering with Expo Router to support running without JavaScript. -->
+    <noscript>
+      You need to enable JavaScript to run this app.
+    </noscript>
+    <!-- The root element for your Expo app. -->
+    <div id="root"></div>
+  <script src="/hovsa-play/_expo/static/js/web/entry-fc65710fd6eeaac2051afb2986637362.js" defer></script>
+</body>
+</html>
